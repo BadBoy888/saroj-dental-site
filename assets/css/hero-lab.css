@@ -502,6 +502,7 @@
   z-index: 0;
   overflow: hidden;
 }
+.hd-media picture { display: block; width: 100%; height: 100%; }
 .hd-bg {
   width: 100%;
   height: 100%;
@@ -604,10 +605,31 @@
 /* narrow screens crop the stage hard — keep each subject in the visible slice */
 @media (max-width: 700px) {
   .hd-porcelain .hd-bg { object-position: 78% 50%; }
-  .hd-aligner .hd-bg { object-position: 52% 50%; }
   .hd-morning .hd-bg { object-position: 42% 50%; }
-  /* the foot line sits on the brightest part of a light stage — lift it clear */
-  .hd-aligner .hd-veil::after,
+
+  /* D3 uses a portrait frame on phones: one small aligner in the clear band
+     between the buttons and the footer, plain linen behind the copy. */
+  .hd-aligner .hd-media { transform: none; }
+  .hd-aligner .hd-bg {
+    height: 118%;
+    object-position: 50% 0;
+    animation: none;
+  }
+  .hd-aligner .hd-veil {
+    background:
+      radial-gradient(62% 42% at 50% 26%, rgba(250, 246, 238, 0.6) 0%, rgba(250, 246, 238, 0.2) 62%, rgba(250, 246, 238, 0) 100%),
+      linear-gradient(180deg, rgba(250, 246, 238, 0.52), rgba(250, 246, 238, 0.04) 46%, rgba(250, 246, 238, 0.16));
+  }
+  .hd-aligner .hd-veil::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 22%;
+    background: linear-gradient(0deg, rgba(247, 241, 229, 0.78) 0%, rgba(247, 241, 229, 0.28) 46%, rgba(247, 241, 229, 0));
+  }
+  .hd-aligner .hd-foot { color: rgba(32, 27, 20, 0.66); }
+
+  /* the foot line sits on the brightest part of the morning stage — lift it clear */
   .hd-morning .hd-veil::after {
     content: "";
     position: absolute;
